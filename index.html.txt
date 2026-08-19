@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Foco Inabalável | Ebook Exclusivo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        accent: {
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                        },
+                        neon: {
+                            cyan: '#06b6d4',
+                            rose: '#f43f5e',
+                            purple: '#a855f7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        bounceSubtle: {
+                            '0%, 100%': { transform: 'translateY(-3%)' },
+                            '50%': { transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Book Styles */
+        .book-container {
+            perspective: 1200px;
+        }
+        .book-cover {
+            transform: rotateY(-22deg) rotateX(8deg);
+            box-shadow: -15px 15px 35px rgba(139, 92, 246, 0.3), inset 4px 0 10px rgba(255,255,255,0.25);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .book-container:hover .book-cover {
+            transform: rotateY(-12deg) rotateX(4deg) scale(1.02);
+            box-shadow: -20px 25px 45px rgba(168, 85, 247, 0.45);
+        }
+        .book-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            transform: rotateY(90deg) translateZ(-14px);
+            background: linear-gradient(90deg, #1e1b4b, #312e81);
+        }
+        
+        /* Shimmer Effect for CTA buttons */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white pb-20 md:pb-0">
+
+    <div id="top-bar" class="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 text-white font-bold py-2.5 px-4 text-center text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 sticky top-0 z-50">
+        <span class="inline-block w-2 h-2 rounded-full bg-white animate-ping"></span>
+        <span id="announcement-text">OFERTA ESPECIAL DE LANÇAMENTO — 70% DE DESCONTO ENCERRA EM:</span>
+        <span id="top-timer" class="bg-slate-950 text-fuchsia-400 px-2.5 py-0.5 rounded-lg font-mono text-xs font-black tracking-wider border border-fuchsia-500/30">14:59</span>
+    </div>
+
+    <div class="fixed top-14 right-4 z-40">
+        <button id="toggle-editor-btn" onclick="toggleEditor()" class="bg-slate-900/90 hover:bg-slate-800 text-fuchsia-400 border border-fuchsia-500/40 px-3 py-2 rounded-xl text-xs font-semibold shadow-xl backdrop-blur-md flex items-center gap-2 transition hover:scale-105">
+            <i class="fa-solid fa-wand-magic-sparkles text-rose-400"></i>
+            <span>Personalizar Página</span>
+        </button>
+    </div>
+
+    <div id="editor-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-slate-900 border-l border-violet-900/50 text-slate-200 z-50 p-6 overflow-y-auto shadow-2xl transition-transform transform translate-x-full duration-300">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-violet-400"></i> Editor de Vendas Express
+            </h3>
+            <button onclick="toggleEditor()" class="text-slate-400 hover:text-white text-lg p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <p class="text-xs text-slate-400 my-4">Adapte os campos abaixo para testar seu nicho ou exportar as alterações em tempo real!</p>
+
+        <div class="space-y-4 text-xs">
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Título Principal do Ebook</label>
+                <input type="text" id="edit-title" value="Foco Inabalável" oninput="updateContent()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:border-brand-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Subtítulo / Promessa Principal</label>
+                <textarea id="edit-subtitle" rows="2" oninput="updateContent()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:border-brand-500 outline-none">O guia prático para eliminar a procrastinação, multiplicar sua produtividade e dominar sua rotina em até 7 dias.</textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Preço Normal (R$)</label>
+                    <input type="text" id="edit-old-price" value="97,00" oninput="updateContent()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:border-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Preço Promocional (R$)</label>
+                    <input type="text" id="edit-price" value="27,90" oninput="updateContent()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:border-brand-500 outline-none">
+                </div>
+            </div>
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Nome do Autor(a)</label>
+                <input type="text" id="edit-author" value="Dr. Rodrigo Mendes" oninput="updateContent()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:border-brand-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-slate-300 font-semibold mb-1">Bio Resumida do Autor</label>
+                <textarea id="edit-author-bio" rows="2" oninput="updateContent()" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-white focus:border-brand-500 outline-none">Especialista em Neurociência do Comportamento e Produtividade com mais de 12.000 alunos transformados.</textarea>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex gap-2">
+                <button onclick="resetEditor()" class="w-1/2 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-lg font-semibold transition">Restaurar Padrão</button>
+                <button onclick="toggleEditor()" class="w-1/2 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white py-2.5 rounded-lg font-bold transition">Aplicar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <!-- Background Glow Effects -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute top-1/3 left-1/4 w-[350px] h-[350px] bg-fuchsia-600/15 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            
+            <!-- Category Badge -->
+            <div class="flex justify-center mb-6">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30 backdrop-blur-md">
+                    <i class="fa-solid fa-fire text-rose-400"></i> EBOOK MAIS VENDIDO DO MÊS
+                </span>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Headline & Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-100 font-heading leading-tight sm:leading-none">
+                        Pare de adiar seus objetivos. Tenha um <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-300 to-rose-400" id="display-title">Foco Inabalável</span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0" id="display-subtitle">
+                        O guia prático para eliminar a procrastinação, multiplicar sua produtividade e dominar sua rotina em até 7 dias sem precisar de rotinas exaustivas.
+                    </p>
+
+                    <!-- Rating and Social Proof Badge -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <div class="flex items-center gap-1 text-rose-400">
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <span class="text-slate-200 font-bold ml-1 text-sm">4.9/5.0</span>
+                        </div>
+                        <span class="text-slate-600 hidden sm:inline">•</span>
+                        <div class="text-xs sm:text-sm text-slate-400 flex items-center gap-2">
+                            <div class="flex -space-x-2">
+                                <img class="inline-block h-6 w-6 rounded-full ring-2 ring-slate-900" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User">
+                                <img class="inline-block h-6 w-6 rounded-full ring-2 ring-slate-900" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="User">
+                                <img class="inline-block h-6 w-6 rounded-full ring-2 ring-slate-900" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="User">
+                            </div>
+                            <span>+3.840 leitores satisfeitos</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Box inside Hero -->
+                    <div class="pt-4 space-y-3">
+                        <a href="#oferta" class="btn-shimmer inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 text-white bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-500 hover:from-violet-500 hover:to-rose-400 font-extrabold text-lg rounded-2xl shadow-xl shadow-violet-500/25 transform transition hover:-translate-y-1 active:translate-y-0 gap-3">
+                            <span>QUERO MEU ACESSO IMEDIATO</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <div class="flex items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-rose-400"></i> Envio Imediato por E-mail</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-violet-400"></i> Pagamento 100% Seguro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Book Visual Column -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="book-container relative my-6">
+                        <!-- Simulated 3D Book Cover -->
+                        <div class="book-cover relative w-[240px] sm:w-[280px] h-[350px] sm:h-[400px] bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-950 rounded-r-2xl border-r-2 border-y border-violet-500/40 p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="book-spine"></div>
+                            
+                            <!-- Ebook Top Header -->
+                            <div class="space-y-2 relative z-10">
+                                <span class="text-[10px] font-bold tracking-widest text-fuchsia-400 uppercase">EDIÇÃO DIGITAL DEFINITIVA</span>
+                                <div class="w-8 h-1 bg-violet-500 rounded-full"></div>
+                            </div>
+
+                            <!-- Ebook Center Title -->
+                            <div class="relative z-10 my-auto">
+                                <p class="text-xs text-slate-400 uppercase tracking-widest font-semibold mb-1">MÉTODO PRÁTICO</p>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-heading leading-tight tracking-tight uppercase" id="book-title-display">
+                                    FOCO<br><span class="text-fuchsia-400">INABALÁVEL</span>
+                                </h2>
+                                <p class="text-[11px] text-slate-300 mt-2 line-clamp-2">Domine sua mente, elimine distrações e produza 3x mais.</p>
+                            </div>
+
+                            <!-- Ebook Footer Author -->
+                            <div class="pt-4 border-t border-violet-800/40 flex justify-between items-end relative z-10">
+                                <div>
+                                    <p class="text-[9px] text-slate-400">AUTOR</p>
+                                    <p class="text-xs font-bold text-slate-200" id="book-author-display">DR. RODRIGO MENDES</p>
+                                </div>
+                                <i class="fa-solid fa-book-bookmark text-violet-400 text-lg"></i>
+                            </div>
+
+                            <!-- Decorative background grid line inside book cover -->
+                            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Preview Button -->
+                    <button onclick="openPreviewModal()" class="mt-4 text-xs font-semibold text-slate-400 hover:text-fuchsia-400 transition flex items-center gap-2 bg-slate-900/80 px-4 py-2 rounded-full border border-slate-800 hover:border-fuchsia-500/40">
+                        <i class="fa-solid fa-eye text-violet-400"></i> Espiar Amostra Grátis do Sumário
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 bg-slate-900/60 border-y border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-violet-400 font-bold text-xs uppercase tracking-wider">Você se identifica com isso?</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white font-heading mt-2">
+                    Você acerta o alarme, planeja o dia, mas chega à noite com a sensação de que <span class="text-rose-400">não fez nada?</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Pain Card 1 -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3 hover:border-violet-500/30 transition">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-100">Distração Constante</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Você abre o celular para checar uma mensagem rápida e, quando percebe, perdeu 45 minutos no Instagram ou TikTok.
+                    </p>
+                </div>
+
+                <!-- Pain Card 2 -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3 hover:border-violet-500/30 transition">
+                    <div class="w-10 h-10 rounded-xl bg-fuchsia-500/10 text-fuchsia-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-100">Procrastinação Crônica</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Adia tarefas importantes até o último segundo, gerando ansiedade, estresse e entregas abaixo do seu real potencial.
+                    </p>
+                </div>
+
+                <!-- Pain Card 3 -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3 hover:border-violet-500/30 transition">
+                    <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-100">Cansaço Mental</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Sua mente nunca desliga, tenta fazer mil coisas ao mesmo tempo e no fim se sente mentalmente exausto sem ver grandes resultados.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Solution Callout Banner -->
+            <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-indigo-950/90 via-slate-900 to-slate-900 border border-violet-500/30 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h4 class="text-xl font-bold text-white">O problema NÃO é falta de força de vontade.</h4>
+                    <p class="text-slate-300 text-sm max-w-xl">
+                        A verdade é que seu cérebro foi treinado para se distrair. Você só precisa do método certo para reconfigurar seus hábitos diários sem esforço sobre-humano.
+                    </p>
+                </div>
+                <a href="#oferta" class="px-6 py-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold rounded-xl whitespace-nowrap text-sm transition shadow-md shadow-violet-500/20">
+                    Ver a Solução <i class="fa-solid fa-chevron-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-violet-400 font-bold text-xs uppercase tracking-wider">Conteúdo Direto ao Ponto</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-heading mt-2">
+                    O que você vai aprender na prática neste Ebook
+                </h2>
+                <p class="text-slate-400 text-sm mt-3">Sem enrolação, sem teorias complexas. Apenas passos aplicáveis hoje mesmo.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+                <!-- Chapter 1 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex gap-4 items-start hover:border-violet-500/40 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 text-violet-300 flex items-center justify-center font-bold text-lg shrink-0">
+                        01
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-bold text-white">A Neurociência da Hiperfoco</h3>
+                        <p class="text-slate-400 text-sm">Como ativar o estado de "Flow" sob demanda e realizar em 2 horas o que antes levava o dia todo.</p>
+                    </div>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex gap-4 items-start hover:border-violet-500/40 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 text-violet-300 flex items-center justify-center font-bold text-lg shrink-0">
+                        02
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-bold text-white">Dopamina Fasting Simplificado</h3>
+                        <p class="text-slate-400 text-sm">O protocolo exato para eliminar o vício em notificações e recuperar o prazer em tarefas difíceis.</p>
+                    </div>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex gap-4 items-start hover:border-violet-500/40 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 text-violet-300 flex items-center justify-center font-bold text-lg shrink-0">
+                        03
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-bold text-white">O Sistema dos 3 Blocos Diários</h3>
+                        <p class="text-slate-400 text-sm">Organize seu dia em menos de 5 minutos sem agendas complicadas ou planners impossíveis de seguir.</p>
+                    </div>
+                </div>
+
+                <!-- Chapter 4 -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex gap-4 items-start hover:border-violet-500/40 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 text-violet-300 flex items-center justify-center font-bold text-lg shrink-0">
+                        04
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-bold text-white">Blindagem Contra Interrupções</h3>
+                        <p class="text-slate-400 text-sm">Aprenda a dizer não de forma elegante e proteger seu tempo de colegas, familiares e notificações.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 mb-3">
+                    BÔNUS EXCLUSIVOS
+                </span>
+                <h2 class="text-3xl font-extrabold text-white font-heading">
+                    Comprando hoje, você leva estes 3 presentes de graça:
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Bonus 1 -->
+                <div class="bg-slate-900 border border-rose-500/20 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">BÔNUS #1</span>
+                        <h3 class="text-lg font-bold text-white">Checklist de Rotina Matinal de Alta Performance</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Guia rápido em PDF para estruturar seus primeiros 30 minutos do dia e garantir energia máxima.</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+                        <span class="text-slate-500 line-through">Vendido por R$ 37,00</span>
+                        <span class="text-fuchsia-400 font-bold">HOJE: GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bonus 2 -->
+                <div class="bg-slate-900 border border-rose-500/20 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">BÔNUS #2</span>
+                        <h3 class="text-lg font-bold text-white">Template Notion de Gestão de Foco</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Dashboard pronto para você duplicar e organizar seus projetos, metas e tarefas diárias num só lugar.</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+                        <span class="text-slate-500 line-through">Vendido por R$ 47,00</span>
+                        <span class="text-fuchsia-400 font-bold">HOJE: GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bonus 3 -->
+                <div class="bg-slate-900 border border-rose-500/20 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">BÔNUS #3</span>
+                        <h3 class="text-lg font-bold text-white">Audiobook Guia de Bolso (MP3)</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Versão narrada em áudio para você ouvir no carro, na academia ou no transporte diário.</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-800 flex justify-between items-center text-xs">
+                        <span class="text-slate-500 line-through">Vendido por R$ 29,00</span>
+                        <span class="text-fuchsia-400 font-bold">HOJE: GRÁTIS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author & Social Proof Sections -->
+    <section class="py-16 bg-slate-950 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Autor" class="w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover border-2 border-violet-500/40 shrink-0 shadow-lg">
+                
+                <div class="space-y-3 text-center md:text-left">
+                    <span class="text-xs font-bold text-violet-400 uppercase tracking-wider">Quem criou o método?</span>
+                    <h3 class="text-2xl font-bold text-white font-heading" id="display-author-name">Dr. Rodrigo Mendes</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed" id="display-author-bio">
+                        Especialista em Neurociência do Comportamento e Produtividade com mais de 12.000 alunos transformados em 4 países. Dedicou os últimos 8 anos a simplificar técnicas de alta performance para profissionais comuns.
+                    </p>
+                    <p class="text-xs text-slate-400 flex items-center justify-center md:justify-start gap-2 pt-2">
+                        <i class="fa-solid fa-circle-check text-violet-400"></i> "Minha missão é provar que produtividade não é sobre trabalhar mais, mas trabalhar com clareza."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-violet-400 font-bold text-xs uppercase tracking-wider">Depoimentos Reais</span>
+                <h2 class="text-3xl font-extrabold text-white font-heading mt-2">
+                    O que dizem os leitores
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-1 text-rose-400 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed italic">
+                        "Terminei de ler em duas tardes. Apliquei o método do Bloco Único na segunda e já consegui zerar minhas pendências do trabalho até as 15h!"
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="w-9 h-9 rounded-full object-cover" alt="User">
+                        <div>
+                            <p class="text-xs font-bold text-white">Lucas Ferreira</p>
+                            <p class="text-[10px] text-slate-400">Engenheiro de Software</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-1 text-rose-400 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed italic">
+                        "Por R$ 27 reais achei que seria um livro genérico, mas entregou mais valor prático do que um curso de R$ 500 que fiz ano passado."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" class="w-9 h-9 rounded-full object-cover" alt="User">
+                        <div>
+                            <p class="text-xs font-bold text-white">Camila Rocha</p>
+                            <p class="text-[10px] text-slate-400">Designer Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-1 text-rose-400 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed italic">
+                        "O bônus do Notion e os exercícios de desintoxicação de celular mudaram totalmente minha rotina de estudos para concurso."
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 border-t border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" class="w-9 h-9 rounded-full object-cover" alt="User">
+                        <div>
+                            <p class="text-xs font-bold text-white">Mateus Barbosa</p>
+                            <p class="text-[10px] text-slate-400">Estudante de Direito</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="oferta" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            
+            <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-2 border-violet-500/50 rounded-3xl p-8 sm:p-12 shadow-2xl shadow-violet-500/20 text-center relative overflow-hidden">
+                
+                <!-- Corner Ribbon -->
+                <div class="absolute -top-12 -right-12 bg-gradient-to-r from-rose-500 to-fuchsia-500 text-white font-black text-xs py-8 px-12 rotate-45 uppercase tracking-wider shadow-md">
+                    70% OFF
+                </div>
+
+                <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-violet-500/20 text-violet-300 border border-violet-500/30 uppercase tracking-widest mb-4">
+                    OFERTA LIMITADA DE HOJE
+                </span>
+
+                <h2 class="text-3xl sm:text-5xl font-black text-white font-heading">
+                    Garanta o Ebook + Bônus
+                </h2>
+                <p class="text-slate-400 text-sm mt-2">Acesso imediato e vitalício no seu e-mail</p>
+
+                <!-- Pricing Box -->
+                <div class="my-8 py-6 px-4 bg-slate-950/80 rounded-2xl border border-slate-800 inline-block w-full max-w-md mx-auto">
+                    <p class="text-slate-500 line-through text-sm sm:text-base font-semibold">De R$ <span id="display-old-price">97,00</span></p>
+                    <div class="flex items-center justify-center gap-1 my-1">
+                        <span class="text-slate-400 text-sm font-bold">Por apenas</span>
+                        <span class="text-3xl sm:text-5xl font-extrabold text-fuchsia-400 font-heading">R$ <span id="display-price">27,90</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400">ou em até 3x no cartão de crédito</p>
+                </div>
+
+                <!-- Included Features List -->
+                <div class="max-w-md mx-auto text-left space-y-3 mb-8 text-sm text-slate-300">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-violet-400 text-base"></i>
+                        <span>Ebook Completo em PDF (Download Imediato)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-violet-400 text-base"></i>
+                        <span>Bônus #1: Checklist Matinal de Alta Performance</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-violet-400 text-base"></i>
+                        <span>Bônus #2: Template Notion de Gestão de Foco</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-violet-400 text-base"></i>
+                        <span>Bônus #3: Versão em Áudio MP3 para ouvir onde quiser</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-violet-400 text-base"></i>
+                        <span>Garantia incondicional de 7 dias</span>
+                    </div>
+                </div>
+
+                <!-- Big Buy CTA Button -->
+                <button onclick="openCheckoutModal()" class="btn-shimmer w-full max-w-md py-5 px-8 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-500 hover:from-violet-500 hover:to-rose-400 text-white font-black text-xl rounded-2xl shadow-xl shadow-violet-500/30 transform transition hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 mx-auto">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>SIM! QUERO O MEU EBOOK AGORA</span>
+                </button>
+
+                <!-- Security & Payment Badges -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-slate-400 text-xs">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-qrcode text-fuchsia-400"></i>
+                        <span>Aprovação Instantânea via Pix</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-credit-card text-fuchsia-400"></i>
+                        <span>Até 3x no Cartão</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-lock text-fuchsia-400"></i>
+                        <span>Checkout Criptografado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee & FAQ Sections -->
+    <section class="py-16 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 flex flex-col sm:flex-row items-center gap-8 text-center sm:text-left">
+                <div class="w-28 h-28 rounded-full bg-violet-500/10 border-2 border-violet-500/30 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-shield-halved text-5xl text-violet-400"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold text-white font-heading">Garantia Incondicional de 7 Dias</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Leia o livro, teste os métodos. Se por qualquer motivo você achar que o conteúdo não valeu cada centavo investido, basta nos enviar um e-mail em até 7 dias que devolvemos 100% do seu dinheiro. Sem perguntas e sem letras miúdas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-violet-400 font-bold text-xs uppercase tracking-wider">Tire suas dúvidas</span>
+                <h2 class="text-3xl font-extrabold text-white font-heading mt-2">Perguntas Frequentes</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-list">
+                <!-- FAQ Item 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full text-left p-5 font-bold text-slate-100 flex justify-between items-center hover:bg-slate-800/50 transition">
+                        <span>Como vou receber o ebook após a compra?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-answer-1" class="hidden p-5 pt-0 text-slate-400 text-sm border-t border-slate-800/50 leading-relaxed">
+                        O envio é 100% digital e automático. Assim que o pagamento for confirmado, você receberá um e-mail com os links de download do Ebook em PDF e todos os bônus.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full text-left p-5 font-bold text-slate-100 flex justify-between items-center hover:bg-slate-800/50 transition">
+                        <span>Posso ler no meu celular, tablet ou Kindle?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-answer-2" class="hidden p-5 pt-0 text-slate-400 text-sm border-t border-slate-800/50 leading-relaxed">
+                        Sim! O arquivo é entregue no formato PDF otimizado para leitura em qualquer tela (smartphones, tablets, computadores ou e-readers).
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full text-left p-5 font-bold text-slate-100 flex justify-between items-center hover:bg-slate-800/50 transition">
+                        <span>O pagamento é seguro?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-answer-3" class="hidden p-5 pt-0 text-slate-400 text-sm border-t border-slate-800/50 leading-relaxed">
+                        Sim, 100% seguro. O processamento é realizado por plataformas criptografadas com protocolo SSL de segurança bancária.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full text-left p-5 font-bold text-slate-100 flex justify-between items-center hover:bg-slate-800/50 transition">
+                        <span>Por quanto tempo terei acesso ao material?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+                    </button>
+                    <div id="faq-answer-4" class="hidden p-5 pt-0 text-slate-400 text-sm border-t border-slate-800/50 leading-relaxed">
+                        O acesso é vitalício. Você baixa o arquivo para o seu dispositivo e ele será seu para sempre.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-slate-950 border-t border-slate-900 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4 space-y-4">
+            <p>© <span id="current-year">2026</span> - Todos os direitos reservados.</p>
+            <p class="max-w-2xl mx-auto text-[10px] text-slate-600">Este site não faz parte do site do Facebook ou da Meta Inc. Além disso, este site NÃO é endossado pelo Facebook de nenhuma maneira. FACEBOOK é uma marca comercial da META, Inc.</p>
+            <div class="flex justify-center gap-6 text-slate-400">
+                <a href="#" class="hover:underline">Termos de Uso</a>
+                <a href="#" class="hover:underline">Políticas de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900/95 border-t border-slate-800 p-3 z-40 md:hidden backdrop-blur-md flex items-center justify-between gap-3">
+        <div>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block">Preço Promocional</span>
+            <span class="text-lg font-black text-fuchsia-400">R$ <span id="mobile-sticky-price">27,90</span></span>
+        </div>
+        <a href="#oferta" class="px-5 py-2.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-black text-xs rounded-xl shadow-lg flex items-center gap-2">
+            <span>COMPRAR AGORA</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+    </div>
+
+    <div id="toast-notification" class="fixed bottom-16 md:bottom-6 left-4 z-50 bg-slate-900/90 border border-violet-700/50 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md transform transition-all duration-500 translate-y-20 opacity-0 max-w-xs flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-violet-500/20 text-fuchsia-400 flex items-center justify-center font-bold shrink-0 text-sm">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div class="text-xs">
+            <p class="text-slate-200 font-bold" id="toast-name">Mariana de SP</p>
+            <p class="text-slate-400 text-[11px]">acabou de garantir o Ebook <span class="text-fuchsia-400 font-semibold">há 2 min</span></p>
+        </div>
+    </div>
+
+    <div id="preview-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-4 relative shadow-2xl">
+            <button onclick="closePreviewModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-violet-400 uppercase">Amostra do Leitor</span>
+                <h3 class="text-xl font-bold text-white">Sumário Executivo do Ebook</h3>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 text-xs text-slate-300 space-y-3 max-h-60 overflow-y-auto">
+                <p class="font-bold text-fuchsia-400">Capítulo 1: O Fim do Mito da Motivação</p>
+                <p class="text-slate-400">Entenda por que depender de motivação é o maior erro de produtividade.</p>
+                <hr class="border-slate-800">
+                <p class="font-bold text-fuchsia-400">Capítulo 2: Gatilhos de Ação Instantânea</p>
+                <p class="text-slate-400">A regra dos 5 segundos adaptada para tarefas do dia a dia.</p>
+                <hr class="border-slate-800">
+                <p class="font-bold text-fuchsia-400">Capítulo 3: Eliminando Lixo Digital</p>
+                <p class="text-slate-400">Como configurar seu smartphone para ser uma ferramenta de trabalho, não de distração.</p>
+            </div>
+            <button onclick="closePreviewModal(); window.location.href='#oferta';" class="w-full py-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold rounded-xl text-sm transition">
+                Quero Garantir a Versão Completa
+            </button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-5 relative shadow-2xl">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="text-center space-y-1">
+                <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                    CHECKOUT SIMULADO
+                </span>
+                <h3 class="text-xl font-bold text-white">Garanta seu Ebook via Pix</h3>
+                <p class="text-xs text-slate-400">Acesso enviado em segundos para o seu e-mail</p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                <div class="flex justify-between text-xs text-slate-300">
+                    <span>Produto: <strong id="modal-product-title">Ebook Foco Inabalável</strong></span>
+                    <span class="text-fuchsia-400 font-bold">R$ <span id="modal-product-price">27,90</span></span>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-slate-800">
+                    <input type="text" placeholder="Seu nome completo" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-white outline-none focus:border-brand-500">
+                    <input type="email" placeholder="Seu melhor e-mail" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-white outline-none focus:border-brand-500">
+                </div>
+            </div>
+
+            <button onclick="triggerSimulatedPurchase()" class="w-full py-3.5 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-500 text-white font-black rounded-xl text-sm shadow-lg hover:from-violet-500 hover:to-rose-400 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-qrcode"></i> GERAR PIX DE PAGAMENTO
+            </button>
+
+            <div id="pix-result" class="hidden text-center space-y-2 pt-2">
+                <div class="p-3 bg-violet-500/10 border border-violet-500/30 rounded-xl text-fuchsia-400 text-xs font-semibold">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Pedido Simulado Gerado! Em uma página real, o cliente seria redirecionado para a Hotmart/Kiwify/Eduzz.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current year dynamically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. FAQ Accordion Logic
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 2. Countdown Urgency Timer
+        let totalSeconds = 14 * 60 + 59;
+        function updateTimer() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById('top-timer').textContent = display;
+            if (totalSeconds > 0) {
+                totalSeconds--;
+            } else {
+                totalSeconds = 15 * 60; // Reset timer for continuous urgency demo
+            }
+        }
+        setInterval(updateTimer, 1000);
+
+        // 3. Modals Logic
+        function openPreviewModal() {
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.add('hidden');
+        }
+
+        function openCheckoutModal() {
+            document.getElementById('modal-product-title').textContent = document.getElementById('edit-title').value;
+            document.getElementById('modal-product-price').textContent = document.getElementById('edit-price').value;
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            document.getElementById('pix-result').classList.add('hidden');
+        }
+        function triggerSimulatedPurchase() {
+            document.getElementById('pix-result').classList.remove('hidden');
+        }
+
+        // 4. Toast Live Notifications Simulation
+        const fakeBuyers = [
+            { name: 'Lucas S. (São Paulo)', time: 'há 1 min' },
+            { name: 'Fernanda M. (Rio de Janeiro)', time: 'há 3 min' },
+            { name: 'Gabriel P. (Belo Horizonte)', time: 'há 2 min' },
+            { name: 'Juliana R. (Curitiba)', time: 'há 4 min' },
+        ];
+        let toastIndex = 0;
+
+        function showToast() {
+            const toast = document.getElementById('toast-notification');
+            const nameEl = document.getElementById('toast-name');
+            const buyer = fakeBuyers[toastIndex % fakeBuyers.length];
+            
+            nameEl.textContent = buyer.name;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+
+            toastIndex++;
+        }
+        // Trigger toast every 12 seconds
+        setInterval(showToast, 12000);
+        setTimeout(showToast, 3000); // First show after 3 seconds
+
+        // 5. Live Sales Page Customization Drawer Logic
+        function toggleEditor() {
+            const drawer = document.getElementById('editor-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function updateContent() {
+            const title = document.getElementById('edit-title').value;
+            const subtitle = document.getElementById('edit-subtitle').value;
+            const price = document.getElementById('edit-price').value;
+            const oldPrice = document.getElementById('edit-old-price').value;
+            const author = document.getElementById('edit-author').value;
+            const authorBio = document.getElementById('edit-author-bio').value;
+
+            // Update main view
+            document.getElementById('display-title').textContent = title;
+            document.getElementById('display-subtitle').textContent = subtitle;
+            document.getElementById('display-price').textContent = price;
+            document.getElementById('mobile-sticky-price').textContent = price;
+            document.getElementById('display-old-price').textContent = oldPrice;
+            document.getElementById('display-author-name').textContent = author;
+            document.getElementById('display-author-bio').textContent = authorBio;
+
+            // Update 3D Book Cover text with updated fuchsia glow accent
+            document.getElementById('book-title-display').innerHTML = title.replace(' ', '<br><span class="text-fuchsia-400">') + '</span>';
+            document.getElementById('book-author-display').textContent = author.toUpperCase();
+        }
+
+        function resetEditor() {
+            document.getElementById('edit-title').value = "Foco Inabalável";
+            document.getElementById('edit-subtitle').value = "O guia prático para eliminar a procrastinação, multiplicar sua produtividade e dominar sua rotina em até 7 dias.";
+            document.getElementById('edit-price').value = "27,90";
+            document.getElementById('edit-old-price').value = "97,00";
+            document.getElementById('edit-author').value = "Dr. Rodrigo Mendes";
+            document.getElementById('edit-author-bio').value = "Especialista em Neurociência do Comportamento e Produtividade com mais de 12.000 alunos transformados.";
+            updateContent();
+        }
+    </script>
+</body>
+</html>
